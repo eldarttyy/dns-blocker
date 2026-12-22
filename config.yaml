@@ -1,0 +1,32 @@
+# dns-blocker config
+
+# Address:port to listen on for DNS queries.
+# ":53" listens on all interfaces so LAN devices (and this PC) can use it
+# as their DNS server. Requires systemd-resolved's stub listener to be
+# disabled first (see setup-system.sh) and CAP_NET_BIND_SERVICE (granted
+# via the systemd unit) since 53 is a privileged port.
+listen: ":53"
+
+# Upstream resolvers to forward non-blocked queries to, tried in order.
+upstreams:
+  - "1.1.1.1:53"
+  - "8.8.8.8:53"
+
+# Blocklists to download and use (hosts-file or plain-domain-list format).
+blocklist_urls:
+  - "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
+
+# Extra local blocklist files (same formats), added on top of blocklist_urls.
+blocklist_files: []
+
+# Domains that should never be blocked, even if a blocklist matches them
+# or one of their parent domains.
+whitelist: []
+
+# Where downloaded blocklists are cached between runs.
+cache_dir: "./cache"
+
+# How to answer blocked queries:
+#   "null"     -> return 0.0.0.0 / :: (client sees "no such host reachable")
+#   "nxdomain" -> return NXDOMAIN (client sees "domain does not exist")
+block_mode: "null"

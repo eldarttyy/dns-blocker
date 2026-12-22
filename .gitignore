@@ -1,0 +1,8 @@
+# Compiled binary (same name as the module)
+/dns-blocker
+
+# Downloaded blocklist cache
+/cache/
+
+# Runtime logs
+*.log
